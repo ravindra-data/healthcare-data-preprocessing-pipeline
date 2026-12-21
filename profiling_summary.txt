@@ -1,0 +1,43 @@
+PROFILING SUMMARY
+Rows: 1000 | Columns: 10
+Missing values: 0
+Duplicate rows: 0
+
+Target (disease_risk) balance:
+disease_risk
+0    57.0%
+1    43.0%
+
+Data types:
+age               float64
+bmi               float64
+blood_pressure    float64
+cholesterol       float64
+glucose           float64
+disease_risk        int64
+gender_Male         int64
+region_North        int64
+region_South        int64
+region_West         int64
+
+Numeric summary:
+           age      bmi  blood_pressure  cholesterol  glucose
+count  1000.00  1000.00         1000.00      1000.00  1000.00
+mean     44.99    26.12          127.14       197.14   108.56
+std      14.07     5.48           21.80        46.61    56.12
+min      18.00     8.50           90.00        45.00    60.00
+25%      35.00    23.10          114.80       171.38    88.80
+50%      45.00    26.11          125.20       197.10   102.70
+75%      53.25    29.00          134.75       216.30   114.52
+max      90.00    72.10          300.00       550.00   600.00
+
+Correlation of each feature with disease_risk:
+age               0.351
+bmi               0.215
+blood_pressure    0.151
+cholesterol       0.143
+glucose           0.096
+region_North      0.014
+region_South      0.007
+gender_Male      -0.005
+region_West      -0.032

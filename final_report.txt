@@ -1,0 +1,21 @@
+
+BRIEF REPORT
+
+1. Best imputation strategy
+   - Hidden-value test on BMI (lower error is better): Mean 4.86, Median 4.86, MICE 4.87, KNN 5.72, Random Sample 7.37.
+   - Mean, Median and MICE performed equally well. KNN and Random Sample were worse.
+   - MICE was used for numeric columns because it uses relationships between columns
+     (safer on real data). Most frequent value was used for gender and region.
+
+2. Best outlier handling method
+   - Z-score removed 35 rows and IQR removed 25 rows (data loss).
+   - Percentile capping and Winsorization kept all 1000 rows.
+   - Winsorization (5% each side) removed all extreme values and kept the full dataset,
+     so it was used for the final data. Note: it also changes some normal values at the tails.
+     Percentile capping (1%/99%) changes fewer values but leaves some extreme ones.
+
+3. How cleaning improved usability
+   - 0 missing values left, so models can run without errors.
+   - Extreme values no longer distort mean and std (e.g. blood pressure max 300 -> about 152).
+   - All 1000 patients kept and disease_risk (target) is unchanged.
+   - Missing-indicator columns (*_missing) record which values were imputed.
